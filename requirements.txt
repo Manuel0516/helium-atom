@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+scienceplots>=2.1
+tqdm>=4.66
+h5py>=3.9
+pytest>=7.0

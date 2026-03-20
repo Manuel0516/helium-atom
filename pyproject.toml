@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "helium-atom"
+version = "0.0.0"
+description = "3D time-dependent helium atom project scaffold (model TBD)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Manuel" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helium_atom"]
+
+[tool.pytest.ini_options]
+testpaths = ["test", "tests"]
