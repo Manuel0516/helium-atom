@@ -1,0 +1,22 @@
+\newpage
+{\color{gray}\hrule}
+\begin{center}
+\section{Discussion}\label{sec:discussion}
+\textbf{Physical interpretation, limitations, and next steps}
+\bigskip
+\end{center}
+{\color{gray}\hrule}
+
+\begin{multicols}{2}
+The current framework succeeds as a physically consistent educational model, but several approximations limit quantitative predictiveness:
+\begin{itemize}[leftmargin=1.2em]
+  \item Orbitals are hydrogen-like with fixed \(Z_{\mathrm{eff}}\), so dynamic screening and correlation are not solved self-consistently.
+  \item The electron-electron term is represented at the model level but not yet used in a full matrix-based interacting Hamiltonian diagonalization.
+  \item Most visualizations are conditional on one electron position, which is informative but does not replace full six-dimensional joint-density analysis.
+  \item Transition dynamics are generated through controlled superpositions rather than a driven time-dependent perturbation Hamiltonian.
+\end{itemize}
+
+Despite these limits, the implementation captures the key conceptual physics: exchange symmetry constraints, spin-space coupling, orbital nodal structure, and the distinction between stationary and non-stationary states.
+
+The modular code design makes it straightforward to extend toward variational basis optimization, explicit Hamiltonian matrix elements, and dipole-driven transition simulations.
+\end{multicols}

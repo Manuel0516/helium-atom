@@ -1,0 +1,47 @@
+\newpage
+{\color{gray}\hrule}
+\begin{center}
+\section{Method}\label{sec:method}
+\textbf{Implementation details and numerical workflow}
+\bigskip
+\end{center}
+{\color{gray}\hrule}
+
+\begin{multicols}{2}
+\subsection{Code structure}
+The implementation is organized into modular helpers:
+\begin{itemize}[leftmargin=1.2em]
+  \item \texttt{orbitals.py}: Coulomb potentials, spherical harmonics, radial basis functions, and orbital construction.
+  \item \texttt{spin.py}: singlet and triplet spin basis states.
+  \item \texttt{time\_dependence.py}: inner products, normalization, expectation values, and phase evolution.
+  \item \texttt{plotting.py}: 2D slices + 3D cloud visualization with consistent color scaling.
+\end{itemize}
+Numerical special functions and array operations are provided through SciPy and NumPy tooling \cite{virtanen2020scipy}.
+
+\subsection{State construction}
+Two-electron spatial states are built from user-selected quantum numbers \((n,\ell,m)\) for each electron. The notebook workflow computes:
+\begin{enumerate}[leftmargin=1.2em]
+  \item product state \(\Psi_{ab}(1,2)\),
+  \item symmetric/antisymmetric spatial states \(\Psi_{\pm}\),
+  \item total singlet/triplet states from spin-space combinations,
+  \item spin-summed probability density
+  \begin{equation}
+  \rho(\mathbf{r}_1)=\sum_{\sigma_1,\sigma_2}\left|\Psi_{\mathrm{total}}(\mathbf{r}_1,\mathbf{r}_2;\sigma_1,\sigma_2)\right|^2.
+  \end{equation}
+\end{enumerate}
+For visualization, \(\mathbf{r}_2\) is fixed at a reference point and \(\rho\) is sampled on a Cartesian 3D grid for \(\mathbf{r}_1\).
+
+\subsection{Numerical details}
+The default grid is uniform in \([-L,L]^3\), with \(L\sim 12\) a.u. and \(N\sim 160\) points per axis for detailed renders. Discrete integrals use \(dV = (\Delta x)^3\). State normalization and linear combinations are enforced numerically to keep \(\int |\Psi|^2 dV = 1\) within discretization accuracy.
+
+\subsection{Time-dependent superposition}
+To produce visible dynamics, the code constructs normalized mixtures between two total states:
+\begin{equation}
+\Psi(\tau)=\mathcal{N}\left[\cos\left(\frac{\pi\tau}{2}\right)\Psi_A+\sin\left(\frac{\pi\tau}{2}\right)\Psi_B\right],
+\end{equation}
+with $\tau\in[0,1]$. In the reported results, the selected states are
+\(\Psi_A: (1s,2p)\) and \(\Psi_B: (1s,4f)\), i.e. the notebook assignments
+\((n_1,\ell_1,m_1)=(1,0,0)\), \((n_2,\ell_2,m_2)=(2,1,0)\) for \(A\), and
+\((n_1,\ell_1,m_1)=(1,0,0)\), \((n_2,\ell_2,m_2) \) \(=(4,3,0)\) for \(B\).
+Animation frames are rendered with fixed axes and fixed colorbar limits computed across all frames to avoid visual rescaling artifacts.
+\end{multicols}

@@ -1,0 +1,2 @@
+$aux_dir = 'aux';
+$out_dir = '.';   # keep PDF in the working directory

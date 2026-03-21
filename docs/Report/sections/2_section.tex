@@ -1,0 +1,58 @@
+{\color{gray}\hrule}
+\begin{center}
+\section{Theory}\label{sec:theory}
+\textbf{Two-electron Hamiltonian, orbital basis, exchange symmetry, and time evolution}
+\bigskip
+\end{center}
+{\color{gray}\hrule}
+
+\begin{multicols}{2}
+\subsection{Two-electron helium-like Hamiltonian}
+In atomic units \((\hbar = m_e = e = 1)\), the nonrelativistic helium Hamiltonian is
+\begin{equation}
+\hat{H} =
+\sum_{i=1}^{2}
+\left(
+-\frac{1}{2}\nabla_i^2
+-\frac{Z}{r_i}
+\right)
++
+\frac{1}{r_{12}},
+\end{equation}
+where \(r_i\) is the electron-nucleus distance and \(r_{12}=|\mathbf{r}_1-\mathbf{r}_2|\) is the inter-electron separation. In this project, one-electron orbitals are represented with an effective-charge hydrogen-like basis \(Z \rightarrow Z_{\mathrm{eff}}\), while \(1/r_{12}\) is retained as the physically relevant interaction term \cite{bethe1957,griffiths2018}.
+
+\subsection{Single-electron orbital basis}
+Each orbital is written as
+\begin{equation}
+\psi_{n\ell m}(r,\theta,\phi) = R_{n\ell}(r;Z_{\mathrm{eff}})Y_{\ell}^{m}(\theta,\phi),
+\end{equation}
+with \(Y_{\ell}^{m}\) the spherical harmonic and \(R_{n\ell}\) the hydrogen-like radial function. This basis captures radial shells and angular nodal structure while remaining computationally tractable.
+
+\subsection{Exchange symmetry and spin coupling}
+Given two one-electron orbitals \(a\) and \(b\), the product state is
+\begin{equation}
+\Psi_{ab}(1,2)=\psi_a(1)\psi_b(2).
+\end{equation}
+Symmetric and antisymmetric spatial combinations are
+\begin{equation}
+\Psi_{\pm}(1,2)=\frac{1}{\sqrt{2}}\left[\Psi_{ab}(1,2)\pm\Psi_{ab}(2,1)\right].
+\end{equation}
+Because electrons are fermions, total states must be antisymmetric under particle exchange. The spin singlet
+\begin{equation}
+\chi_{S=0,M_S=0}=\frac{1}{\sqrt{2}}\left(\uparrow\downarrow-\downarrow\uparrow\right)
+\end{equation}
+is antisymmetric and pairs with \(\Psi_{+}\), while the triplet manifold
+\(\{\uparrow\uparrow,\;(\uparrow\downarrow+\downarrow\uparrow)/\sqrt{2},\;\downarrow\downarrow\}\)
+is symmetric and pairs with \(\Psi_{-}\) \cite{sakurai2017}.
+
+\subsection{Time dependence}
+For an energy eigenstate \(\Psi_E\), time evolution is a global phase:
+\begin{equation}
+\Psi_E(t)=\Psi_E(0)e^{-iEt}.
+\end{equation}
+Therefore, \(|\Psi_E|^2\) is stationary. Nontrivial density dynamics appear for superpositions:
+\begin{equation}
+\Psi(t)=c_A\Psi_Ae^{-iE_A t}+c_B\Psi_Be^{-iE_B t},
+\end{equation}
+with oscillatory interference set by \(\Delta E=E_B-E_A\).
+\end{multicols}
