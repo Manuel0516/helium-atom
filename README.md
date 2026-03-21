@@ -9,9 +9,11 @@ A compact computational physics project for constructing and visualizing helium-
 ## Project Highlights
 
 ### 1) Reference total-state density (2D slices + 3D cloud)
+![Reference total-state density](results/highlights/reference_total_wavefunction_views.png)
 [View Figure (PDF)](results/highlights/reference_total_wavefunction_views.pdf)
 
-### 2) Two-state comparison (`1s2p`-like vs `1s^2`-like)
+### 2) Two-state comparison (`1s2p`-like vs `1s4f`-like)
+![Two-state comparison](results/highlights/state_A_vs_state_B_2x4.png)
 [View Figure (PDF)](results/highlights/state_A_vs_state_B_2x4.pdf)
 
 ### 3) Time-dependent transition animation
@@ -70,13 +72,13 @@ helium-atom/
 ## Physics + Numerics Summary
 
 - One-electron orbital model:
-  - \(\psi_{n\ell m}(r,\theta,\phi)=R_{n\ell}(r;Z_{\mathrm{eff}})Y_\ell^m(\theta,\phi)\)
+  - `psi_nlm(r,theta,phi) = R_nl(r; Z_eff) * Y_lm(theta,phi)`
 - Two-electron combinations:
-  - product state \(\Psi_{ab}(1,2)\)
-  - symmetric/antisymmetric spatial states \(\Psi_{\pm}\)
+  - product state `Psi_ab(1,2)`
+  - symmetric/antisymmetric spatial states `Psi_+`, `Psi_-`
   - spin singlet/triplet coupling enforcing fermionic antisymmetry
 - Time dependence:
-  - stationary phase factor \(e^{-iEt}\)
+  - stationary phase factor `exp(-i E t)`
   - non-stationary normalized superpositions for visible density dynamics
 - Visualization:
   - three orthogonal log-density slices (`x-z`, `z-y`, `y-x`)
@@ -86,7 +88,7 @@ helium-atom/
 ## Quick Start
 
 ```bash
-cd personal-projects/simulations/helium-atom
+cd helium-atom
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -97,7 +99,7 @@ pytest -q tests
 ## Core Modules
 
 - [`src/helium_atom/orbitals.py`](src/helium_atom/orbitals.py)
-  - Coulomb potentials \(V_{\mathrm{nuc}}=-Z/r\), \(V_{ee}=1/r_{12}\)
+  - Coulomb potentials `V_nuc = -Z/r`, `V_ee = 1/r12`
   - spherical harmonics + hydrogenic radial basis
   - orbital constructor `orbital(r, theta, phi, n, l, m, z_eff)`
 - [`src/helium_atom/spin.py`](src/helium_atom/spin.py)
